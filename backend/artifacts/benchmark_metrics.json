@@ -1,0 +1,500 @@
+{
+  "generated_at_utc": "2026-12-17T10:43:25Z",
+  "evaluation_split": "test",
+  "test_set_size": 1125,
+  "default_confidence_threshold": 0.65,
+  "latency_measurement_protocol": "Single-ticket CPU inference averaged over 100 test tickets after 5 warmup tickets (includes vectorizing/embedding + both department and priority predict_proba calls).",
+  "models": {
+    "baseline": {
+      "name": "TF-IDF + Logistic Regression",
+      "description": "TfidfVectorizer(1-2 ngrams, 20k features, sublinear_tf) + Balanced LogisticRegression",
+      "macro_f1_department": 0.5397,
+      "macro_f1_priority": 0.5203,
+      "macro_f1_overall": 0.53,
+      "critical_recall": 0.9091,
+      "department_accuracy": 0.5182,
+      "priority_accuracy": 0.5102,
+      "avg_latency_ms": 0.77,
+      "p50_latency_ms": 0.77,
+      "p95_latency_ms": 0.81,
+      "per_class_department": {
+        "Billing & Payments": {
+          "precision": 0.7714,
+          "recall": 0.7431,
+          "f1": 0.757,
+          "support": 109
+        },
+        "Customer Service & General": {
+          "precision": 0.5088,
+          "recall": 0.4832,
+          "f1": 0.4957,
+          "support": 298
+        },
+        "IT & Infrastructure": {
+          "precision": 0.4865,
+          "recall": 0.5,
+          "f1": 0.4932,
+          "support": 180
+        },
+        "Product Support": {
+          "precision": 0.4398,
+          "recall": 0.3962,
+          "f1": 0.4169,
+          "support": 212
+        },
+        "Technical Support": {
+          "precision": 0.5097,
+          "recall": 0.5644,
+          "f1": 0.5357,
+          "support": 326
+        }
+      },
+      "per_class_priority": {
+        "Low": {
+          "precision": 0.4346,
+          "recall": 0.4026,
+          "f1": 0.418,
+          "support": 231
+        },
+        "Medium": {
+          "precision": 0.5789,
+          "recall": 0.386,
+          "f1": 0.4632,
+          "support": 456
+        },
+        "High": {
+          "precision": 0.4875,
+          "recall": 0.5932,
+          "f1": 0.5352,
+          "support": 295
+        },
+        "Critical": {
+          "precision": 0.5242,
+          "recall": 0.9091,
+          "f1": 0.665,
+          "support": 143
+        }
+      }
+    },
+    "main": {
+      "name": "all-MiniLM-L6-v2 + Calibrated LightGBM",
+      "description": "sentence-transformers/all-MiniLM-L6-v2 (384-d CPU embeddings) + Balanced LightGBM + Validation Calibration (sigmoid)",
+      "macro_f1_department": 0.578,
+      "macro_f1_priority": 0.5527,
+      "macro_f1_overall": 0.5654,
+      "critical_recall": 0.6783,
+      "department_accuracy": 0.5627,
+      "priority_accuracy": 0.5609,
+      "avg_latency_ms": 36.56,
+      "p50_latency_ms": 36.81,
+      "p95_latency_ms": 46.27,
+      "per_class_department": {
+        "Billing & Payments": {
+          "precision": 0.8778,
+          "recall": 0.7248,
+          "f1": 0.794,
+          "support": 109
+        },
+        "Customer Service & General": {
+          "precision": 0.5155,
+          "recall": 0.6141,
+          "f1": 0.5605,
+          "support": 298
+        },
+        "IT & Infrastructure": {
+          "precision": 0.6636,
+          "recall": 0.4056,
+          "f1": 0.5034,
+          "support": 180
+        },
+        "Product Support": {
+          "precision": 0.5185,
+          "recall": 0.3962,
+          "f1": 0.4492,
+          "support": 212
+        },
+        "Technical Support": {
+          "precision": 0.5245,
+          "recall": 0.6564,
+          "f1": 0.5831,
+          "support": 326
+        }
+      },
+      "per_class_priority": {
+        "Low": {
+          "precision": 0.557,
+          "recall": 0.3593,
+          "f1": 0.4368,
+          "support": 231
+        },
+        "Medium": {
+          "precision": 0.5486,
+          "recall": 0.6689,
+          "f1": 0.6028,
+          "support": 456
+        },
+        "High": {
+          "precision": 0.553,
+          "recall": 0.4949,
+          "f1": 0.5224,
+          "support": 295
+        },
+        "Critical": {
+          "precision": 0.6218,
+          "recall": 0.6783,
+          "f1": 0.6488,
+          "support": 143
+        }
+      }
+    }
+  },
+  "calibration": {
+    "department": {
+      "target": "department",
+      "chosen_method": "sigmoid",
+      "selection_criterion": "5-fold out-of-fold StratifiedKFold on val.csv (prefer sigmoid unless isotonic lowers OOF log-loss by > 0.005 to avoid step-function overfitting).",
+      "val_before_calibration": {
+        "log_loss": 1.1934,
+        "brier_score": 0.5919
+      },
+      "val_oof_comparison": {
+        "sigmoid": {
+          "val_oof_log_loss": 1.116,
+          "val_oof_brier_score": 0.5765
+        },
+        "isotonic": {
+          "val_oof_log_loss": 1.2847,
+          "val_oof_brier_score": 0.5781
+        }
+      },
+      "val_after_final_calibration": {
+        "log_loss": 1.1113,
+        "brier_score": 0.5747
+      },
+      "test_before_calibration": {
+        "log_loss": 1.1461,
+        "brier_score": 0.5698
+      },
+      "test_after_calibration": {
+        "log_loss": 1.0871,
+        "brier_score": 0.5594
+      }
+    },
+    "priority": {
+      "target": "priority",
+      "chosen_method": "sigmoid",
+      "selection_criterion": "5-fold out-of-fold StratifiedKFold on val.csv (prefer sigmoid unless isotonic lowers OOF log-loss by > 0.005 to avoid step-function overfitting).",
+      "val_before_calibration": {
+        "log_loss": 0.9758,
+        "brier_score": 0.5433
+      },
+      "val_oof_comparison": {
+        "sigmoid": {
+          "val_oof_log_loss": 0.9601,
+          "val_oof_brier_score": 0.5402
+        },
+        "isotonic": {
+          "val_oof_log_loss": 1.0747,
+          "val_oof_brier_score": 0.5424
+        }
+      },
+      "val_after_final_calibration": {
+        "log_loss": 0.9569,
+        "brier_score": 0.539
+      },
+      "test_before_calibration": {
+        "log_loss": 0.9979,
+        "brier_score": 0.5575
+      },
+      "test_after_calibration": {
+        "log_loss": 0.9818,
+        "brier_score": 0.5547
+      }
+    }
+  },
+  "confusion_matrices": {
+    "department": {
+      "labels": [
+        "Billing & Payments",
+        "Customer Service & General",
+        "IT & Infrastructure",
+        "Product Support",
+        "Technical Support"
+      ],
+      "matrix": [
+        [
+          79,
+          16,
+          1,
+          4,
+          9
+        ],
+        [
+          6,
+          183,
+          6,
+          36,
+          67
+        ],
+        [
+          2,
+          33,
+          73,
+          10,
+          62
+        ],
+        [
+          2,
+          56,
+          14,
+          84,
+          56
+        ],
+        [
+          1,
+          67,
+          16,
+          28,
+          214
+        ]
+      ]
+    },
+    "priority": {
+      "labels": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "matrix": [
+        [
+          83,
+          92,
+          43,
+          13
+        ],
+        [
+          43,
+          305,
+          68,
+          40
+        ],
+        [
+          18,
+          125,
+          146,
+          6
+        ],
+        [
+          5,
+          34,
+          7,
+          97
+        ]
+      ]
+    }
+  },
+  "threshold_tradeoff_definition": {
+    "confidence_gate_rule": "auto_routed iff dept_confidence >= threshold AND priority_confidence >= threshold; otherwise manual_review.",
+    "combined_accuracy_on_auto": "Mean of dept_accuracy_on_auto and priority_accuracy_on_auto on auto-routed tickets.",
+    "joint_exact_match_on_auto": "Fraction of auto-routed tickets where BOTH department AND priority are simultaneously correct."
+  },
+  "threshold_tradeoff_curve": [
+    {
+      "threshold": 0.5,
+      "automation_rate": 0.3316,
+      "manual_review_rate": 0.6684,
+      "auto_routed_count": 373,
+      "manual_review_count": 752,
+      "dept_accuracy_on_auto": 0.7936,
+      "priority_accuracy_on_auto": 0.7426,
+      "combined_accuracy_on_auto": 0.7681,
+      "joint_exact_match_on_auto": 0.6273
+    },
+    {
+      "threshold": 0.55,
+      "automation_rate": 0.2347,
+      "manual_review_rate": 0.7653,
+      "auto_routed_count": 264,
+      "manual_review_count": 861,
+      "dept_accuracy_on_auto": 0.8333,
+      "priority_accuracy_on_auto": 0.8182,
+      "combined_accuracy_on_auto": 0.8257,
+      "joint_exact_match_on_auto": 0.7197
+    },
+    {
+      "threshold": 0.6,
+      "automation_rate": 0.1618,
+      "manual_review_rate": 0.8382,
+      "auto_routed_count": 182,
+      "manual_review_count": 943,
+      "dept_accuracy_on_auto": 0.8956,
+      "priority_accuracy_on_auto": 0.8736,
+      "combined_accuracy_on_auto": 0.8846,
+      "joint_exact_match_on_auto": 0.8022
+    },
+    {
+      "threshold": 0.65,
+      "automation_rate": 0.1067,
+      "manual_review_rate": 0.8933,
+      "auto_routed_count": 120,
+      "manual_review_count": 1005,
+      "dept_accuracy_on_auto": 0.9167,
+      "priority_accuracy_on_auto": 0.9167,
+      "combined_accuracy_on_auto": 0.9167,
+      "joint_exact_match_on_auto": 0.8583
+    },
+    {
+      "threshold": 0.7,
+      "automation_rate": 0.0747,
+      "manual_review_rate": 0.9253,
+      "auto_routed_count": 84,
+      "manual_review_count": 1041,
+      "dept_accuracy_on_auto": 0.9286,
+      "priority_accuracy_on_auto": 0.9524,
+      "combined_accuracy_on_auto": 0.9405,
+      "joint_exact_match_on_auto": 0.881
+    },
+    {
+      "threshold": 0.75,
+      "automation_rate": 0.0436,
+      "manual_review_rate": 0.9564,
+      "auto_routed_count": 49,
+      "manual_review_count": 1076,
+      "dept_accuracy_on_auto": 0.9592,
+      "priority_accuracy_on_auto": 1.0,
+      "combined_accuracy_on_auto": 0.9796,
+      "joint_exact_match_on_auto": 0.9592
+    },
+    {
+      "threshold": 0.8,
+      "automation_rate": 0.024,
+      "manual_review_rate": 0.976,
+      "auto_routed_count": 27,
+      "manual_review_count": 1098,
+      "dept_accuracy_on_auto": 0.963,
+      "priority_accuracy_on_auto": 1.0,
+      "combined_accuracy_on_auto": 0.9815,
+      "joint_exact_match_on_auto": 0.963
+    },
+    {
+      "threshold": 0.85,
+      "automation_rate": 0.0124,
+      "manual_review_rate": 0.9876,
+      "auto_routed_count": 14,
+      "manual_review_count": 1111,
+      "dept_accuracy_on_auto": 0.9286,
+      "priority_accuracy_on_auto": 1.0,
+      "combined_accuracy_on_auto": 0.9643,
+      "joint_exact_match_on_auto": 0.9286
+    },
+    {
+      "threshold": 0.9,
+      "automation_rate": 0.0009,
+      "manual_review_rate": 0.9991,
+      "auto_routed_count": 1,
+      "manual_review_count": 1124,
+      "dept_accuracy_on_auto": 1.0,
+      "priority_accuracy_on_auto": 1.0,
+      "combined_accuracy_on_auto": 1.0,
+      "joint_exact_match_on_auto": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "automation_rate": 0.0,
+      "manual_review_rate": 1.0,
+      "auto_routed_count": 0,
+      "manual_review_count": 1125,
+      "dept_accuracy_on_auto": null,
+      "priority_accuracy_on_auto": null,
+      "combined_accuracy_on_auto": null,
+      "joint_exact_match_on_auto": null
+    }
+  ],
+  "error_spotlight": [
+    {
+      "ticket_id": "TKT-06646",
+      "error_type": "department_mismatch",
+      "subject": "Support Required for System Outage",
+      "body_snippet": "Our marketing agency is facing a system outage that is impacting several critical tools for our brand campaigns. This outage might be due to server misconfiguration or network failure. We have restarted the affected a...",
+      "true_department": "Technical Support",
+      "predicted_department": "IT & Infrastructure",
+      "dept_confidence": 0.8675,
+      "true_priority": "Critical",
+      "predicted_priority": "Critical",
+      "priority_confidence": 0.981,
+      "routing_at_default_gate": "auto_routed",
+      "analysis": "Queue overlap between 'Technical Support' and 'IT & Infrastructure' (predicted 'IT & Infrastructure' at 87% confidence): outage and infrastructure incidents appear across both technical queues in the source data. Passed the 65% confidence gate, highlighting a genuine model blind spot."
+    },
+    {
+      "ticket_id": "TKT-00830",
+      "error_type": "department_mismatch",
+      "subject": "Pricing Details for Microsoft Office 365",
+      "body_snippet": "Customer Support, I am reaching out to request detailed information on the pricing and integration capabilities of Microsoft Office 365 with Mailchimp analytics. Our company aims to utilize these tools to streamline w...",
+      "true_department": "Customer Service & General",
+      "predicted_department": "Billing & Payments",
+      "dept_confidence": 0.8332,
+      "true_priority": "High",
+      "predicted_priority": "High",
+      "priority_confidence": 0.5477,
+      "routing_at_default_gate": "manual_review",
+      "analysis": "Boundary overlap between 'Customer Service & General' and 'Billing & Payments' (predicted 'Billing & Payments' at 83% confidence): pricing, pre-sales, and subscription inquiries share strong billing terminology. Safely caught by the 65% confidence gate for manual review."
+    },
+    {
+      "ticket_id": "TKT-11877",
+      "error_type": "priority_mismatch",
+      "subject": "System Outage Problem",
+      "body_snippet": "Encountered system outage impacting several tools and hindering marketing operations. The outage may have resulted from server overload. Steps like restarting affected applications and clearing cache were attempted bu...",
+      "true_department": "IT & Infrastructure",
+      "predicted_department": "IT & Infrastructure",
+      "dept_confidence": 0.6441,
+      "true_priority": "Medium",
+      "predicted_priority": "Critical",
+      "priority_confidence": 0.974,
+      "routing_at_default_gate": "manual_review",
+      "analysis": "Severe outage/disruption wording triggered a 'Critical' escalation (97% confidence), whereas the source dataset labeled this ticket as 'Medium' — reflecting real-world ground-truth label noise. Safely caught by the 65% confidence gate for manual review."
+    },
+    {
+      "ticket_id": "TKT-06510",
+      "error_type": "priority_mismatch",
+      "subject": "Data Security Concerns",
+      "body_snippet": "Could you bring attention to the need to enhance our security protocols for managing medical data across all affected software? It is crucial to ensure compliance with regulatory requirements and maintain patient conf...",
+      "true_department": "Product Support",
+      "predicted_department": "Product Support",
+      "dept_confidence": 0.2993,
+      "true_priority": "Critical",
+      "predicted_priority": "Medium",
+      "priority_confidence": 0.7536,
+      "routing_at_default_gate": "manual_review",
+      "analysis": "Missed 'Critical' escalation: model predicted 'Medium' (75% confidence) because the ticket's polite or descriptive framing diluted its underlying critical severity signal in dense embeddings. Safely caught by the 65% confidence gate for manual review."
+    },
+    {
+      "ticket_id": "TKT-04401",
+      "error_type": "low_confidence_ambiguous",
+      "subject": "Effective Security Measures for Medical Data in Evernote Systems",
+      "body_snippet": "Customer Support, I am seeking guidance on best practices for securing medical data within Evernote hospital systems. As a healthcare professional, I recognize the importance of maintaining the confidentiality and int...",
+      "true_department": "IT & Infrastructure",
+      "predicted_department": "Customer Service & General",
+      "dept_confidence": 0.2483,
+      "true_priority": "High",
+      "predicted_priority": "Medium",
+      "priority_confidence": 0.3945,
+      "routing_at_default_gate": "manual_review",
+      "analysis": "Ambiguous multi-topic ticket yielding low confidence on both department (25%) and priority (39%), confusing 'IT & Infrastructure/High' with 'Customer Service & General/Medium'. Safely caught by the 65% confidence gate for manual review."
+    },
+    {
+      "ticket_id": "TKT-03146",
+      "error_type": "low_confidence_ambiguous",
+      "subject": "Request for Assistance with Data Exposure",
+      "body_snippet": "Dear Customer Support, I am reaching out to highlight a critical issue faced by a healthcare provider. There appears to be a potential data breach impacting multiple software devices, possibly due to a vulnerability i...",
+      "true_department": "Customer Service & General",
+      "predicted_department": "Technical Support",
+      "dept_confidence": 0.2675,
+      "true_priority": "Medium",
+      "predicted_priority": "Low",
+      "priority_confidence": 0.4986,
+      "routing_at_default_gate": "manual_review",
+      "analysis": "Ambiguous multi-topic ticket yielding low confidence on both department (27%) and priority (50%), confusing 'Customer Service & General/Medium' with 'Technical Support/Low'. Safely caught by the 65% confidence gate for manual review."
+    }
+  ]
+}

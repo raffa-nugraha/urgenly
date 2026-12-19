@@ -1,0 +1,47 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Vite (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Large raw & split ML datasets (reproducible via ml/scripts/prepare_data.py)
+# Note: ml/data/dataset_summary.json and backend/artifacts/ stay tracked intentionally.
+ml/data/raw_tickets.csv
+ml/data/*.csv
+ml/data/*.parquet
+
+# Environment & Secrets
+.env
+.env.*
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Promo Video (isolated Remotion workspace)
+promo-video/
+
+# Keep empty folder placeholders tracked
+!.gitkeep
+!**/.gitkeep

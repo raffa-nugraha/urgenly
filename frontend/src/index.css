@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme static {
+  /* Playful Neo-Brutalist (Sky Blue Edition) — Core Palette */
+  --color-canvas: #F4F4F0;
+  --color-card: #FFFFFF;
+  --color-ink: #000000;
+  --color-border: #000000;
+  --color-primary: #38BDF8;
+
+  /* Semantic Colors — SLA Priority & Routing Status */
+  --color-critical: #FF6B6B;
+  --color-high: #FFA94D;
+  --color-medium: #FFC900;
+  --color-manual-review: #FFC900;
+  --color-low: #E5E5E0;
+  --color-auto-routed: #74F2B3;
+
+  /* Typography */
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Neo-Brutalist Hard Shadows */
+  --shadow-brutal-sm: 3px 3px 0px 0px #000000;
+  --shadow-brutal: 6px 6px 0px 0px #000000;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    margin: 0;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Tactile Neo-Brutalist Press Physics */
+.brutal-press {
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.brutal-press:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #000000;
+}
+
+.brutal-press:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #000000;
+}
+
+.brutal-press-sm {
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.brutal-press-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px #000000;
+}
+
+.brutal-press-sm:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px #000000;
+}
+
+/* Neo-Brutalist Custom Range Slider (Chrome/Edge/Safari & Firefox) */
+.brutal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  outline: none;
+}
+
+.brutal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: #38BDF8;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px 0px #000000;
+  cursor: pointer;
+  transition: transform 80ms ease;
+}
+
+.brutal-slider::-webkit-slider-thumb:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px #000000;
+}
+
+.brutal-slider::-moz-range-track {
+  height: 12px;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 4px;
+}
+
+.brutal-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #38BDF8;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px 0px #000000;
+  cursor: pointer;
+}
+
+.brutal-slider:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}

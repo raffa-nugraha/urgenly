@@ -1,0 +1,45 @@
+{
+  "project": "Urgenly — Smart Helpdesk Triage & SLA Predictor",
+  "trained_at_utc": "2026-12-17T10:43:25Z",
+  "random_state": 42,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "normalize_embeddings": true,
+  "department_classes": [
+    "Billing & Payments",
+    "Customer Service & General",
+    "IT & Infrastructure",
+    "Product Support",
+    "Technical Support"
+  ],
+  "priority_classes": [
+    "Low",
+    "Medium",
+    "High",
+    "Critical"
+  ],
+  "sla_mapping": {
+    "Critical": "Under 15m",
+    "High": "Under 1h",
+    "Medium": "Under 4h",
+    "Low": "Under 24h"
+  },
+  "default_confidence_threshold": 0.65,
+  "calibration_method": "sigmoid",
+  "calibration_methods_by_target": {
+    "department": "sigmoid",
+    "priority": "sigmoid"
+  },
+  "dataset_splits": {
+    "train": 5250,
+    "val": 1125,
+    "test": 1125
+  },
+  "artifacts": {
+    "dept_model": "dept_model.joblib",
+    "priority_model": "priority_model.joblib",
+    "keyword_explainer": "keyword_explainer.joblib",
+    "benchmark_metrics": "benchmark_metrics.json",
+    "sample_batch_tickets": "sample_batch_tickets.csv"
+  }
+}

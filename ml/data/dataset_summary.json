@@ -1,0 +1,351 @@
+{
+  "dataset_source": {
+    "platform": "Hugging Face",
+    "repo_id": "Tobi-Bueck/customer-support-tickets",
+    "original_filename": "aa_dataset-tickets-multi-lang-5-2-50-version.csv",
+    "local_raw_file": "ml/data/raw_tickets.csv",
+    "license": "cc-by-nc-4.0"
+  },
+  "row_counts": {
+    "raw_total_multilingual": 28587,
+    "raw_language_breakdown": {
+      "en": 16338,
+      "de": 12249
+    },
+    "english_raw": 16338,
+    "english_missing_subject_filled_empty": 2607,
+    "english_missing_body_filled_empty": 0,
+    "dropped_both_subject_and_body_empty": 0,
+    "dropped_exact_text_duplicates": 0,
+    "english_clean_total": 16338,
+    "subsampling_applied": true,
+    "final_working_dataset_total": 7500,
+    "splits": {
+      "train": 5250,
+      "val": 1125,
+      "test": 1125,
+      "train_pct": 70.0,
+      "val_pct": 15.0,
+      "test_pct": 15.0
+    }
+  },
+  "label_mappings": {
+    "department_mapping": {
+      "Technical Support": "Technical Support",
+      "Product Support": "Product Support",
+      "IT Support": "IT & Infrastructure",
+      "Service Outages and Maintenance": "IT & Infrastructure",
+      "Billing and Payments": "Billing & Payments",
+      "Customer Service": "Customer Service & General",
+      "Returns and Exchanges": "Customer Service & General",
+      "Sales and Pre-Sales": "Customer Service & General",
+      "Human Resources": "Customer Service & General",
+      "General Inquiry": "Customer Service & General"
+    },
+    "original_english_queue_counts": {
+      "Technical Support": 4737,
+      "Product Support": 3073,
+      "Customer Service": 2410,
+      "IT Support": 1942,
+      "Billing and Payments": 1595,
+      "Returns and Exchanges": 820,
+      "Service Outages and Maintenance": 664,
+      "Sales and Pre-Sales": 513,
+      "Human Resources": 348,
+      "General Inquiry": 236
+    },
+    "priority_mapping": {
+      "original_english_priority_counts": {
+        "medium": 6618,
+        "high": 6346,
+        "low": 3374
+      },
+      "rules": {
+        "low": "Low",
+        "medium": "Medium",
+        "high_without_critical_signal": "High",
+        "high_with_critical_signal": "Critical"
+      },
+      "critical_promotion_logic": "Rows with original_priority == 'high' whose cleaned full_text matches any word-boundary keyword/phrase in critical_keyword_groups (case-insensitive) are promoted to 'Critical'; remaining 'high' rows stay 'High'.",
+      "critical_keyword_groups": {
+        "outage_and_downtime": [
+          "outage",
+          "outages",
+          "system down",
+          "service down",
+          "server down",
+          "offline",
+          "downtime",
+          "service disruption",
+          "service interruption",
+          "complete disruption"
+        ],
+        "security_and_financial_emergency": [
+          "data breach",
+          "security breach",
+          "unauthorized access",
+          "unauthorized charge",
+          "unauthorized charges",
+          "unauthorized transaction",
+          "unauthorized billing",
+          "unauthorized payment",
+          "compromised",
+          "ransomware",
+          "malware",
+          "cyberattack",
+          "intrusion",
+          "phishing",
+          "data leak",
+          "security incident",
+          "fraud",
+          "fraudulent",
+          "charged twice",
+          "double charge",
+          "double-charged",
+          "duplicate charge",
+          "overcharged",
+          "overcharging"
+        ],
+        "crash_and_data_loss": [
+          "crash",
+          "crashes",
+          "crashing",
+          "crashed",
+          "data loss",
+          "corrupted",
+          "corruption",
+          "system failure",
+          "fatal error",
+          "complete failure",
+          "total failure"
+        ],
+        "explicit_critical_escalation": [
+          "critical",
+          "emergency",
+          "catastrophic",
+          "mission-critical"
+        ]
+      }
+    }
+  },
+  "distributions": {
+    "before_subsampling_clean_en": {
+      "department": {
+        "Technical Support": 4737,
+        "Customer Service & General": 4327,
+        "Product Support": 3073,
+        "IT & Infrastructure": 2606,
+        "Billing & Payments": 1595
+      },
+      "priority": {
+        "Low": 3374,
+        "Medium": 6618,
+        "High": 4280,
+        "Critical": 2066
+      }
+    },
+    "final_working_dataset": {
+      "department": {
+        "Technical Support": 2174,
+        "Customer Service & General": 1986,
+        "Product Support": 1411,
+        "IT & Infrastructure": 1197,
+        "Billing & Payments": 732
+      },
+      "priority": {
+        "Low": 1549,
+        "Medium": 3038,
+        "High": 1965,
+        "Critical": 948
+      },
+      "department_x_priority": {
+        "Technical Support": {
+          "Low": 245,
+          "Medium": 662,
+          "High": 791,
+          "Critical": 476
+        },
+        "Customer Service & General": {
+          "Low": 752,
+          "Medium": 868,
+          "High": 297,
+          "Critical": 69
+        },
+        "Product Support": {
+          "Low": 275,
+          "Medium": 723,
+          "High": 309,
+          "Critical": 104
+        },
+        "IT & Infrastructure": {
+          "Low": 120,
+          "Medium": 432,
+          "High": 379,
+          "Critical": 266
+        },
+        "Billing & Payments": {
+          "Low": 157,
+          "Medium": 353,
+          "High": 189,
+          "Critical": 33
+        }
+      }
+    },
+    "train": {
+      "department": {
+        "Technical Support": 1522,
+        "Customer Service & General": 1390,
+        "Product Support": 988,
+        "IT & Infrastructure": 838,
+        "Billing & Payments": 512
+      },
+      "priority": {
+        "Low": 1085,
+        "Medium": 2127,
+        "High": 1375,
+        "Critical": 663
+      },
+      "department_x_priority": {
+        "Technical Support": {
+          "Low": 172,
+          "Medium": 463,
+          "High": 554,
+          "Critical": 333
+        },
+        "Customer Service & General": {
+          "Low": 526,
+          "Medium": 608,
+          "High": 208,
+          "Critical": 48
+        },
+        "Product Support": {
+          "Low": 193,
+          "Medium": 506,
+          "High": 216,
+          "Critical": 73
+        },
+        "IT & Infrastructure": {
+          "Low": 84,
+          "Medium": 303,
+          "High": 265,
+          "Critical": 186
+        },
+        "Billing & Payments": {
+          "Low": 110,
+          "Medium": 247,
+          "High": 132,
+          "Critical": 23
+        }
+      }
+    },
+    "val": {
+      "department": {
+        "Technical Support": 326,
+        "Customer Service & General": 298,
+        "Product Support": 211,
+        "IT & Infrastructure": 179,
+        "Billing & Payments": 111
+      },
+      "priority": {
+        "Low": 233,
+        "Medium": 455,
+        "High": 295,
+        "Critical": 142
+      },
+      "department_x_priority": {
+        "Technical Support": {
+          "Low": 37,
+          "Medium": 100,
+          "High": 118,
+          "Critical": 71
+        },
+        "Customer Service & General": {
+          "Low": 113,
+          "Medium": 130,
+          "High": 44,
+          "Critical": 11
+        },
+        "Product Support": {
+          "Low": 41,
+          "Medium": 108,
+          "High": 47,
+          "Critical": 15
+        },
+        "IT & Infrastructure": {
+          "Low": 18,
+          "Medium": 64,
+          "High": 57,
+          "Critical": 40
+        },
+        "Billing & Payments": {
+          "Low": 24,
+          "Medium": 53,
+          "High": 29,
+          "Critical": 5
+        }
+      }
+    },
+    "test": {
+      "department": {
+        "Technical Support": 326,
+        "Customer Service & General": 298,
+        "Product Support": 212,
+        "IT & Infrastructure": 180,
+        "Billing & Payments": 109
+      },
+      "priority": {
+        "Low": 231,
+        "Medium": 456,
+        "High": 295,
+        "Critical": 143
+      },
+      "department_x_priority": {
+        "Technical Support": {
+          "Low": 36,
+          "Medium": 99,
+          "High": 119,
+          "Critical": 72
+        },
+        "Customer Service & General": {
+          "Low": 113,
+          "Medium": 130,
+          "High": 45,
+          "Critical": 10
+        },
+        "Product Support": {
+          "Low": 41,
+          "Medium": 109,
+          "High": 46,
+          "Critical": 16
+        },
+        "IT & Infrastructure": {
+          "Low": 18,
+          "Medium": 65,
+          "High": 57,
+          "Critical": 40
+        },
+        "Billing & Payments": {
+          "Low": 23,
+          "Medium": 53,
+          "High": 28,
+          "Critical": 5
+        }
+      }
+    }
+  },
+  "split_integrity": {
+    "random_state": 42,
+    "stratification_key": "department__priority",
+    "rare_strata_fallback_triggered": [],
+    "overlap_train_val": 0,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0,
+    "zero_data_leakage_verified": true
+  },
+  "text_length_stats_chars": {
+    "min": 29,
+    "median": 417,
+    "mean": 405.3,
+    "max": 1105
+  }
+}
