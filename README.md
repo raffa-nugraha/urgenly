@@ -6,7 +6,7 @@ Urgenly is an end-to-end Machine Learning web application that automates English
 
 ## Demo
 
-<!-- Paste GitHub-uploaded urgenly-promo-45s.mp4 link here -->
+https://github.com/user-attachments/assets/b7d73334-cf99-48c9-ae61-485348f69398
 
 ---
 
